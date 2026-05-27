@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="遇见花坊 — 花束甄选。52款精致花束，爱意表达、生日祝福、日常花礼、婚礼系列、感恩致谢、节日专属。">
+<title>遇见花坊 — 花束甄选</title>
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #aeaeb2;
+    --accent: #d4674a;
+    --border: #e8e8e4;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: "PingFang SC", "PingFang HK", "Heiti SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    background: rgba(245,242,237,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  .nav-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .nav-actions { display: flex; gap: 16px; align-items: center; }
+  .nav-btn {
+    background: var(--card);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .nav-btn:active { transform: scale(0.94); background: #f0f0f0; }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 100px 24px 48px;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero-line {
+    width: 40px; height: 1.5px;
+    background: var(--accent);
+    margin: 20px auto;
+    border-radius: 100px;
+  }
+  .hero .subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  /* ── Category Tabs ── */
+  .tabs-wrapper {
+    position: sticky;
+    top: 60px;
+    z-index: 50;
+    padding: 0 24px 16px;
+    background: linear-gradient(180deg, var(--bg) 60%, transparent);
+  }
+  .tabs {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 4px 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--text-secondary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--text);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  /* ── Product Grid ── */
+  .products {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+  .product-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    cursor: pointer;
+  }
+  .product-card:active { transform: scale(0.985); }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #f0ede8;
+  }
+
+  .product-info { padding: 18px 20px 20px; }
+  .product-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+  }
+  .product-price .unit { font-size: 13px; font-weight: 400; color: var(--text-tertiary); }
+  .product-tag {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    background: var(--bg);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── Detail Modal ── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    opacity: 0; visibility: hidden;
+    transition: all 0.35s ease;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .overlay.open { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 640px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 12px 24px 40px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .overlay.open .modal { transform: translateY(0); }
+
+  .modal-handle {
+    width: 36px; height: 5px;
+    background: #d2d2d7;
+    border-radius: 100px;
+    margin: 0 auto 20px;
+  }
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    background: #f0ede8;
+  }
+  .modal-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 20px 0 8px;
+  }
+  .modal-price {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .modal-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .modal-detail-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .modal-detail-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .modal-detail-item .label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .modal-detail-item .value {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    display: block; width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: none;
+    background: var(--text);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .btn-primary:active { transform: scale(0.97); opacity: 0.85; }
+  .btn-outline {
+    display: block; width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    border: 1.5px solid #d2d2d7;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .btn-outline:active { background: var(--bg); }
+
+  /* ── Section header between categories ── */
+  .section-header {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 24px 12px;
+  }
+  .section-header .cn {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  .section-header .en {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    letter-spacing: 1px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .footer-brand {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: var(--text-tertiary);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 32px; letter-spacing: 4px; }
+    .product-name { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">遇见花坊</span>
+    <div class="nav-actions">
+      <button class="nav-btn" id="btnWechat" aria-label="微信客服">💬</button>
+      <button class="nav-btn" id="btnShare" aria-label="分享">↗</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">FLORIST · 花礼甄选</div>
+  <h1>遇见花坊</h1>
+  <div class="hero-line"></div>
+  <p class="subtitle">以花为信，遇见美好。<br>每一束花，都是一次温柔的表达。</p>
+</section>
+
+<div class="tabs-wrapper">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-category="all">全部</button>
+    <button class="tab" data-category="love">爱意表达</button>
+    <button class="tab" data-category="birthday">生日祝福</button>
+    <button class="tab" data-category="daily">日常花礼</button>
+    <button class="tab" data-category="wedding">婚礼系列</button>
+    <button class="tab" data-category="thanks">感恩致谢</button>
+    <button class="tab" data-category="holiday">节日专属</button>
+  </div>
+</div>
+
+<section class="products" id="products"></section>
+
+<footer class="footer">
+  <div class="footer-brand">遇见花坊</div>
+  <p>花礼预定 · 城市配送 · 当日可达</p>
+  <p style="margin-top:4px;">营业时间 09:00 — 20:00</p>
+  <p style="margin-top:4px;">📱 微信：zhen960828 &nbsp;|&nbsp; 📞 电话：17770590008</p>
+  <p style="margin-top:12px;color:#c7c7cc;">点击花束查看详情 · 长按添加客服微信</p>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+// ===== 52款花束数据 =====
+var flowers = [
+  // ── 爱意表达 (12款) ──
+  {id:1,name:'怦然心动',cat:'love',desc:'12枝厄瓜多尔玫瑰，搭配尤加利叶与满天星，含蓄而热烈的告白之选。',price:399,tag:'热门',img:'https://images.unsplash.com/photo-1494337095238?w=800&h=600&fit=crop&q=80',specs:{主花:'厄瓜多尔玫瑰×12',配花:'满天星·尤加利叶',尺寸:'约35×40cm',包装:'韩式雾面纸·丝带'}},
+  {id:2,name:'一生所爱',cat:'love',desc:'33枝顶级红玫瑰，象征三生三世的爱恋，送给今生最爱的人。',price:699,tag:'精选',img:'https://images.unsplash.com/photo-1487530811176?w=800&h=600&fit=crop&q=80',specs:{主花:'顶级红玫瑰×33',配花:'满天星·黄莺',尺寸:'约45×50cm',包装:'黑色雾面纸·丝带'}},
+  {id:3,name:'温柔告白',cat:'love',desc:'粉色玫瑰与白色洋桔梗的温柔组合，如轻声细语般的浪漫表达。',price:359,tag:'推荐',img:'https://images.unsplash.com/photo-1518895949257?w=800&h=600&fit=crop&q=80',specs:{主花:'粉玫瑰×9·洋桔梗×5',配花:'银叶菊',尺寸:'约30×35cm',包装:'牛皮纸·丝带'}},
+  {id:4,name:'暗香浮动',cat:'love',desc:'紫色鸢尾与淡紫玫瑰的优雅组合，暗香萦绕，尽显品味与深情。',price:429,tag:'雅致',img:'https://images.unsplash.com/photo-1495576713943?w=800&h=600&fit=crop&q=80',specs:{主花:'紫玫瑰×8·鸢尾×3',配花:'薰衣草·情人草',尺寸:'约35×38cm',包装:'紫色雾面纸·丝带'}},
+  {id:5,name:'情书',cat:'love',desc:'淡粉色系花束搭配复古信纸包装，像一封手写情书，真挚而动人。',price:329,tag:'文艺',img:'https://images.unsplash.com/photo-1495904788?w=800&h=600&fit=crop&q=80',specs:{主花:'粉雪山玫瑰×8',配花:'蕾丝花·翠珠',尺寸:'约28×32cm',包装:'复古信纸·麻绳'}},
+  {id:6,name:'初恋记忆',cat:'love',desc:'白色雏菊与粉色康乃馨，纯净如初恋般的甜美气息，简单却难忘。',price:289,tag:'清新',img:'https://images.unsplash.com/photo-1465146559042?w=800&h=600&fit=crop&q=80',specs:{主花:'雏菊×10·粉康乃馨×5',配花:'勿忘我',尺寸:'约26×30cm',包装:'白色雪梨纸·丝带'}},
+  {id:7,name:'红玫瑰之约',cat:'love',desc:'19枝经典红玫瑰，搭配黑色雾面纸包装，经典永不过时的浪漫。',price:399,tag:'经典',img:'https://images.unsplash.com/photo-1487704305995?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰×19',配花:'尤加利叶·黄莺',尺寸:'约38×42cm',包装:'黑色雾面纸·丝带'}},
+  {id:8,name:'浪漫满屋',cat:'love',desc:'香槟玫瑰与蜜桃色洋桔梗的温暖搭配，让整个房间充满浪漫气息。',price:469,tag:'爆款',img:'https://images.unsplash.com/photo-1507470282413?w=800&h=600&fit=crop&q=80',specs:{主花:'香槟玫瑰×15·洋桔梗×8',配花:'雪柳',尺寸:'约40×45cm',包装:'双层雪梨纸·丝带'}},
+  {id:9,name:'月下独白',cat:'love',desc:'白色玫瑰与银叶菊，月光般的清冷优雅，适合安静而深沉的爱。',price:379,tag:'气质',img:'https://images.unsplash.com/photo-1526047932273?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×10',配花:'银叶菊·满天星',尺寸:'约32×36cm',包装:'白色雾面纸·银色丝带'}},
+  {id:10,name:'倾城之恋',cat:'love',desc:'重瓣芍药与粉色玫瑰的华丽组合，雍容华贵，倾国倾城。',price:559,tag:'奢华',img:'https://images.unsplash.com/photo-1562690868?w=800&h=600&fit=crop&q=80',specs:{主花:'重瓣芍药×8·粉玫瑰×12',配花:'绣球·雪柳',尺寸:'约42×48cm',包装:'金色雾面纸·丝带'}},
+  {id:11,name:'心之所向',cat:'love',desc:'心形花盒设计，红色与粉色玫瑰交织，精致花盒承载满满爱意。',price:419,tag:'心形',img:'https://images.unsplash.com/photo-1559562457?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰·粉玫瑰混搭×16',配花:'满天星',尺寸:'心形礼盒30×28cm',包装:'心形礼盒·丝带'}},
+  {id:12,name:'爱如初见',cat:'love',desc:'淡黄玫瑰与白色小雏菊，如初见时的心动瞬间，纯净且美好。',price:349,tag:'温柔',img:'https://images.unsplash.com/photo-1490750967868?w=800&h=600&fit=crop&q=80',specs:{主花:'黄玫瑰×8·雏菊×6',配花:'尤加利叶',尺寸:'约28×32cm',包装:'淡黄雾面纸·丝带'}},
+
+  // ── 生日祝福 (10款) ──
+  {id:13,name:'向阳而生',cat:'birthday',desc:'向日葵为主角的明亮花束，搭配橙色多头玫瑰，满是阳光的味道。',price:329,tag:'阳光',img:'https://images.unsplash.com/photo-1504214208698?w=800&h=600&fit=crop&q=80',specs:{主花:'向日葵×3·多头玫瑰×5',配花:'黄莺·尤加利',尺寸:'约38×42cm',包装:'橙色调雾面纸'}},
+  {id:14,name:'花样年华',cat:'birthday',desc:'混合当季鲜花的多彩花束，如青春般绚烂，庆祝最美的年华。',price:299,tag:'多彩',img:'https://images.unsplash.com/photo-1470509037006?w=800&h=600&fit=crop&q=80',specs:{主花:'当季鲜花混搭',配花:'尤加利·情人草',尺寸:'约30×35cm',包装:'彩色雾面纸·丝带'}},
+  {id:15,name:'生日快乐',cat:'birthday',desc:'彩色混搭花束，生日的欢乐氛围满满，献给最特别的寿星。',price:269,tag:'欢庆',img:'https://images.unsplash.com/photo-1507614493952?w=800&h=600&fit=crop&q=80',specs:{主花:'玫瑰×6·康乃馨×5',配花:'满天星',尺寸:'约28×30cm',包装:'彩色雪梨纸·丝带'}},
+  {id:16,name:'璀璨时光',cat:'birthday',desc:'金色元素点缀的华丽花束，搭配香槟色玫瑰，庆祝璀璨人生。',price:389,tag:'华丽',img:'https://images.unsplash.com/photo-1533907202221?w=800&h=600&fit=crop&q=80',specs:{主花:'香槟玫瑰×12·橙玫瑰×5',配花:'金色满天星',尺寸:'约35×40cm',包装:'金色雾面纸·丝带'}},
+  {id:17,name:'金色年华',cat:'birthday',desc:'黄色系花束，向日葵与黄玫瑰搭配，温暖明亮如金色年华。',price:359,tag:'温暖',img:'https://images.unsplash.com/photo-1567307458?w=800&h=600&fit=crop&q=80',specs:{主花:'向日葵×2·黄玫瑰×8',配花:'黄莺·文竹',尺寸:'约34×38cm',包装:'黄色雾面纸·麻绳'}},
+  {id:18,name:'灿烂如你',cat:'birthday',desc:'橙色系混搭花束，热情洋溢，如阳光般灿烂温暖。',price:319,tag:'热情',img:'https://images.unsplash.com/photo-1494386483?w=800&h=600&fit=crop&q=80',specs:{主花:'橙色玫瑰×10·非洲菊×5',配花:'黄莺',尺寸:'约32×36cm',包装:'橙色雾面纸·丝带'}},
+  {id:19,name:'岁月静好',cat:'birthday',desc:'淡紫色薰衣草与白色洋桔梗，宁静美好，适合送给温柔的她。',price:279,tag:'宁静',img:'https://images.unsplash.com/photo-1499006727637?w=800&h=600&fit=crop&q=80',specs:{主花:'薰衣草·洋桔梗×8',配花:'情人草·银叶菊',尺寸:'约28×32cm',包装:'紫色雪梨纸·丝带'}},
+  {id:20,name:'青春赞歌',cat:'birthday',desc:'彩色郁金香花束，青春活力，赞美每一个值得庆祝的年轻时刻。',price:339,tag:'活力',img:'https://images.unsplash.com/photo-1520769669658?w=800&h=600&fit=crop&q=80',specs:{主花:'郁金香×12（多色）',配花:'翠珠·蕾丝花',尺寸:'约30×35cm',包装:'透明玻璃纸·丝带'}},
+  {id:21,name:'生日颂歌',cat:'birthday',desc:'粉色系温馨花束，康乃馨与粉玫瑰组合，如颂歌般温暖人心。',price:259,tag:'温馨',img:'https://images.unsplash.com/photo-1494188704789?w=800&h=600&fit=crop&q=80',specs:{主花:'粉康乃馨×8·粉玫瑰×6',配花:'满天星',尺寸:'约28×30cm',包装:'粉色雾面纸·丝带'}},
+  {id:22,name:'欢乐颂',cat:'birthday',desc:'多彩混搭花束，各种鲜艳花卉汇聚一堂，像一首欢乐的视觉交响曲。',price:299,tag:'缤纷',img:'https://images.unsplash.com/photo-1504198453319?w=800&h=600&fit=crop&q=80',specs:{主花:'玫瑰·非洲菊·康乃馨混搭',配花:'尤加利',尺寸:'约30×35cm',包装:'彩色雪梨纸·丝带'}},
+
+  // ── 日常花礼 (10款) ──
+  {id:23,name:'春日序曲',cat:'daily',desc:'彩色郁金香与洋牡丹的轻盈组合，像春天的第一缕风，清新明媚。',price:259,tag:'时令',img:'https://images.unsplash.com/photo-1587814407529?w=800&h=600&fit=crop&q=80',specs:{主花:'郁金香×8·洋牡丹×5',配花:'蕾丝花·翠珠',尺寸:'约28×32cm',包装:'透明玻璃纸·丝带'}},
+  {id:24,name:'仲夏之梦',cat:'daily',desc:'自然风野花花束，雏菊、洋甘菊与飞燕草交织，随性而不失精致。',price:219,tag:'田园',img:'https://images.unsplash.com/photo-1522383223581?w=800&h=600&fit=crop&q=80',specs:{主花:'雏菊·洋甘菊·飞燕草',配花:'狗尾草·芒叶',尺寸:'约30×35cm',包装:'英文报纸·麻绳'}},
+  {id:25,name:'秋日私语',cat:'daily',desc:'橙色系花束搭配干燥花元素，秋日的温暖色调与质感，私语般温柔。',price:239,tag:'复古',img:'https://images.unsplash.com/photo-1470071649848?w=800&h=600&fit=crop&q=80',specs:{主花:'橙色多头玫瑰×8·针垫花×3',配花:'芦苇·尤加利果',尺寸:'约32×36cm',包装:'牛皮纸·麻绳'}},
+  {id:26,name:'冬日暖阳',cat:'daily',desc:'暖色系花束配羊毛质感包装，冬日里的一抹暖阳，温暖整个季节。',price:279,tag:'暖冬',img:'https://images.unsplash.com/photo-1535585748047?w=800&h=600&fit=crop&q=80',specs:{主花:'橙色玫瑰×8·红色康乃馨×5',配花:'松枝·红豆',尺寸:'约30×34cm',包装:'羊毛质感包装·丝带'}},
+  {id:27,name:'清晨问候',cat:'daily',desc:'清新白绿色系小花束，如清晨露水般纯净，开启美好的一天。',price:199,tag:'清新',img:'https://images.unsplash.com/photo-1487530811176?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×3·绿桔梗×5',配花:'尤加利·栀子叶',尺寸:'约24×28cm',包装:'白色雪梨纸·丝带'}},
+  {id:28,name:'午后阳光',cat:'daily',desc:'黄色系小清新花束，如午后阳光洒落窗台，温暖而惬意。',price:229,tag:'明媚',img:'https://images.unsplash.com/photo-1507470282413?w=800&h=600&fit=crop&q=80',specs:{主花:'黄玫瑰×5·非洲菊×5',配花:'尤加利·文竹',尺寸:'约26×30cm',包装:'黄色雪梨纸·丝带'}},
+  {id:29,name:'黄昏之约',cat:'daily',desc:'渐变色系花束，从橙到粉的温柔过渡，如黄昏天空般浪漫迷人。',price:259,tag:'浪漫',img:'https://images.unsplash.com/photo-1495904788?w=800&h=600&fit=crop&q=80',specs:{主花:'橙色玫瑰×6·粉玫瑰×5',配花:'满天星',尺寸:'约28×32cm',包装:'渐变色雾面纸·丝带'}},
+  {id:30,name:'夜色温柔',cat:'daily',desc:'深紫色系花束，神秘优雅，如夜色般深邃而温柔。',price:239,tag:'神秘',img:'https://images.unsplash.com/photo-1526047932273?w=800&h=600&fit=crop&q=80',specs:{主花:'紫玫瑰×8·紫色洋桔梗×5',配花:'银叶菊',尺寸:'约30×34cm',包装:'深紫雾面纸·银色丝带'}},
+  {id:31,name:'小确幸',cat:'daily',desc:'精致小巧的迷你花束，生活中的小确幸，不需要理由的自我犒赏。',price:169,tag:'迷你',img:'https://images.unsplash.com/photo-1490750967868?w=800&h=600&fit=crop&q=80',specs:{主花:'粉玫瑰×3·雏菊×3',配花:'尤加利叶',尺寸:'约20×24cm',包装:'迷你雪梨纸·丝带'}},
+  {id:32,name:'清新时光',cat:'daily',desc:'蓝白撞色系花束搭配透明包装，干净清爽，如晴朗天空般舒畅。',price:209,tag:'清爽',img:'https://images.unsplash.com/photo-1495576713943?w=800&h=600&fit=crop&q=80',specs:{主花:'蓝色绣球×1·白玫瑰×5',配花:'翠珠·银叶菊',尺寸:'约26×30cm',包装:'透明玻璃纸·蓝色丝带'}},
+
+  // ── 婚礼系列 (8款) ──
+  {id:33,name:'纯白誓言',cat:'wedding',desc:'全白手捧花，白玫瑰、白桔梗与白绣球，庄重圣洁，婚礼主花之选。',price:529,tag:'主纱',img:'https://images.unsplash.com/photo-1531165270?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×9·白绣球×2·白桔梗×5',配花:'满天星',尺寸:'约32×36cm',包装:'白色缎面·珍珠点缀'}},
+  {id:34,name:'永恒之约',cat:'wedding',desc:'顶级定制婚礼手捧，选用进口永生花材，象征永恒不变的爱情誓言。',price:859,tag:'定制',img:'https://images.unsplash.com/photo-1513542789411?w=800&h=600&fit=crop&q=80',specs:{主花:'进口永生玫瑰×15·永生绣球×3',配花:'永生满天星',尺寸:'约30×34cm',包装:'永生花专属礼盒'}},
+  {id:35,name:'玫瑰婚礼',cat:'wedding',desc:'粉色系婚礼手捧花，粉玫瑰与粉芍药交相辉映，浪漫唯美。',price:599,tag:'粉色',img:'https://images.unsplash.com/photo-1486909611817?w=800&h=600&fit=crop&q=80',specs:{主花:'粉玫瑰×12·粉芍药×5',配花:'雪柳·满天星',尺寸:'约34×38cm',包装:'粉色缎面·珍珠点缀'}},
+  {id:36,name:'幸福绽放',cat:'wedding',desc:'香槟色系婚礼花束，典雅高贵，见证人生最幸福绽放的时刻。',price:489,tag:'香槟',img:'https://images.unsplash.com/photo-1524591428053?w=800&h=600&fit=crop&q=80',specs:{主花:'香槟玫瑰×10·香槟桔梗×5',配花:'情人草·尤加利',尺寸:'约32×35cm',包装:'香槟色缎面·丝带'}},
+  {id:37,name:'白纱之恋',cat:'wedding',desc:'白绿色系户外婚礼手捧，清新自然，适合草坪、海边等户外婚礼。',price:559,tag:'户外',img:'https://images.unsplash.com/photo-1518895949257?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×8·白郁金香×5',配花:'尤加利·常春藤',尺寸:'约30×34cm',包装:'白色蕾丝·丝带'}},
+  {id:38,name:'花好月圆',cat:'wedding',desc:'中式婚礼花束，红色系搭配金色点缀，喜庆吉祥，传统韵味十足。',price:629,tag:'中式',img:'https://images.unsplash.com/photo-1563240492?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰×12·红色大丽花×3',配花:'金色满天星·红豆',尺寸:'约36×40cm',包装:'红色绸缎·金色丝带'}},
+  {id:39,name:'永结同心',cat:'wedding',desc:'双色玫瑰交织的婚礼手捧，象征两颗心的永恒相连，精致而深情。',price:539,tag:'双色',img:'https://images.unsplash.com/photo-1494337095238?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×8·红玫瑰×8',配花:'满天星·尤加利',尺寸:'约32×36cm',包装:'双色缎面·珍珠点缀'}},
+  {id:40,name:'执子之手',cat:'wedding',desc:'淡紫色婚礼手捧，薰衣草紫玫瑰与洋桔梗，浪漫中透着高雅气质。',price:499,tag:'雅紫',img:'https://images.unsplash.com/photo-1559562457?w=800&h=600&fit=crop&q=80',specs:{主花:'紫玫瑰×8·紫色洋桔梗×6',配花:'薰衣草·银叶菊',尺寸:'约30×34cm',包装:'紫色缎面·银色丝带'}},
+
+  // ── 感恩致谢 (6款) ──
+  {id:41,name:'感恩之心',cat:'thanks',desc:'粉色康乃馨为主花的感恩花束，温馨典雅，表达最真挚的谢意。',price:319,tag:'感恩',img:'https://images.unsplash.com/photo-1494188704789?w=800&h=600&fit=crop&q=80',specs:{主花:'粉康乃馨×12·粉玫瑰×5',配花:'满天星·尤加利',尺寸:'约30×35cm',包装:'粉色雾面纸·丝带'}},
+  {id:42,name:'谢谢有你',cat:'thanks',desc:'向日葵与百合的温暖组合，谢谢生命中有你的陪伴与支持。',price:289,tag:'感谢',img:'https://images.unsplash.com/photo-1494386483?w=800&h=600&fit=crop&q=80',specs:{主花:'向日葵×2·白百合×3',配花:'黄莺·尤加利',尺寸:'约32×36cm',包装:'牛皮纸·丝带'}},
+  {id:43,name:'温暖致谢',cat:'thanks',desc:'暖橙色调花束，如温暖的拥抱，用鲜花传递最真诚的感谢。',price:269,tag:'温暖',img:'https://images.unsplash.com/photo-1470071649848?w=800&h=600&fit=crop&q=80',specs:{主花:'橙色多头玫瑰×8·洋桔梗×5',配花:'黄莺',尺寸:'约28×32cm',包装:'橙色雪梨纸·丝带'}},
+  {id:44,name:'师恩难忘',cat:'thanks',desc:'素雅兰花与文竹的搭配，清雅高洁，献给最尊敬的师长。',price:359,tag:'敬师',img:'https://images.unsplash.com/photo-1486909611817?w=800&h=600&fit=crop&q=80',specs:{主花:'蝴蝶兰×3·白玫瑰×5',配花:'文竹·常春藤',尺寸:'约30×35cm',包装:'素色雾面纸·麻绳'}},
+  {id:45,name:'寸草春晖',cat:'thanks',desc:'康乃馨与百合的经典组合，献给母亲，感恩养育之恩。',price:349,tag:'母爱',img:'https://images.unsplash.com/photo-1490750967868?w=800&h=600&fit=crop&q=80',specs:{主花:'红康乃馨×10·粉百合×3',配花:'满天星',尺寸:'约32×36cm',包装:'红色雾面纸·丝带'}},
+  {id:46,name:'感谢相伴',cat:'thanks',desc:'清新白绿花束，简洁大方，适合感谢同事、朋友、合作伙伴。',price:279,tag:'商务',img:'https://images.unsplash.com/photo-1487704305995?w=800&h=600&fit=crop&q=80',specs:{主花:'白玫瑰×6·绿桔梗×5',配花:'尤加利·银叶菊',尺寸:'约28×32cm',包装:'白色雾面纸·绿色丝带'}},
+
+  // ── 节日专属 (6款) ──
+  {id:47,name:'母亲节限定',cat:'holiday',desc:'粉色康乃馨与玫瑰的温馨搭配，母亲节专属设计，表达对妈妈的爱。',price:389,tag:'母亲节',img:'https://images.unsplash.com/photo-1494188704789?w=800&h=600&fit=crop&q=80',specs:{主花:'粉康乃馨×16·粉玫瑰×6',配花:'满天星·尤加利',尺寸:'约36×40cm',包装:'粉色主题礼盒'}},
+  {id:48,name:'七夕之约',cat:'holiday',desc:'七夕限定玫瑰花束，中式美学设计，银河鹊桥的浪漫寓意。',price:459,tag:'七夕',img:'https://images.unsplash.com/photo-1518895949257?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰×21',配花:'满天星·绣球',尺寸:'约38×42cm',包装:'红色国风礼盒'}},
+  {id:49,name:'情人节特选',cat:'holiday',desc:'厄瓜多尔玫瑰礼盒，心形设计，情人节表白必备。',price:599,tag:'情人节',img:'https://images.unsplash.com/photo-1494337095238?w=800&h=600&fit=crop&q=80',specs:{主花:'厄瓜多尔玫瑰×25',配花:'满天星',尺寸:'礼盒约40×35cm',包装:'心形皮革礼盒'}},
+  {id:50,name:'中秋花礼',cat:'holiday',desc:'金色系中秋主题花礼，花好月圆人团圆，搭配月饼礼盒更佳。',price:369,tag:'中秋',img:'https://images.unsplash.com/photo-1504214208698?w=800&h=600&fit=crop&q=80',specs:{主花:'黄玫瑰×8·橙色多头玫瑰×5',配花:'金色满天星·桂花枝',尺寸:'约34×38cm',包装:'金色主题礼盒'}},
+  {id:51,name:'新年祝福',cat:'holiday',desc:'红色系新年花束，银柳与红色银芽点缀，喜庆吉祥迎新春。',price:399,tag:'新年',img:'https://images.unsplash.com/photo-1470509037006?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰×10·红色康乃馨×8',配花:'银柳·冬青·红豆',尺寸:'约36×40cm',包装:'红色国风包装·中国结'}},
+  {id:52,name:'圣诞花环',cat:'holiday',desc:'圣诞限定花环设计，松枝、冬青、松果与红玫瑰，节日氛围满满。',price:329,tag:'圣诞',img:'https://images.unsplash.com/photo-1522383223581?w=800&h=600&fit=crop&q=80',specs:{主花:'红玫瑰×5·松枝·冬青',配花:'松果·肉桂棒·棉花',尺寸:'花环直径约35cm',包装:'圣诞主题礼盒'}}
+];
+
+// ===== 渲染花束列表 =====
+function renderProducts(cat) {
+  cat = cat || 'all';
+  var container = document.getElementById('products');
+  var list = cat === 'all' ? flowers : flowers.filter(function(f){ return f.cat === cat; });
+
+  if (!list.length) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🌸</div><p>该分类暂无花束，敬请期待</p></div>';
+    return;
+  }
+
+  var html = '';
+  list.forEach(function(f){
+    html += '<div class="product-card" data-id="'+f.id+'" onclick="openDetail('+f.id+')">'
+      + '<img class="product-img" src="'+f.img+'" alt="'+f.name+'" loading="lazy" onerror="this.style.background=\'linear-gradient(135deg, #f5f0e8, #ece4d8)\'">'
+      + '<div class="product-info">'
+      + '<div class="product-name">'+f.name+'</div>'
+      + '<div class="product-desc">'+f.desc+'</div>'
+      + '<div class="product-meta">'
+      + '<span class="product-price">&yen;'+f.price+' <span class="unit">/ 束</span></span>'
+      + '<span class="product-tag">'+f.tag+'</span>'
+      + '</div></div></div>';
+  });
+  container.innerHTML = html;
+}
+
+// ===== 分类标签 =====
+document.getElementById('tabs').addEventListener('click', function(e){
+  if (!e.target.classList.contains('tab')) return;
+  var tabs = document.querySelectorAll('.tab');
+  for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
+  e.target.classList.add('active');
+  renderProducts(e.target.dataset.category);
+});
+
+// ===== 详情弹窗 =====
+function openDetail(id) {
+  var f = flowers.filter(function(fl){ return fl.id === id; })[0];
+  if (!f) return;
+
+  var overlay = document.getElementById('overlay');
+  var modal = document.getElementById('modal');
+  var specsHtml = '';
+  var keys = Object.keys(f.specs);
+  for (var i=0;i<keys.length;i++){
+    specsHtml += '<div class="modal-detail-item"><div class="label">'+keys[i]+'</div><div class="value">'+f.specs[keys[i]]+'</div></div>';
+  }
+
+  modal.innerHTML =
+    '<div class="modal-handle"></div>'
+    + '<img class="modal-img" src="'+f.img+'" alt="'+f.name+'" onerror="this.style.background=\'linear-gradient(135deg, #f5f0e8, #ece4d8)\'">'
+    + '<div class="modal-title">'+f.name+'</div>'
+    + '<div class="modal-price">&yen;'+f.price+' <span style="font-size:14px;font-weight:400;color:var(--text-tertiary);">/ 束</span></div>'
+    + '<div class="modal-desc">'+f.desc+'</div>'
+    + '<div class="modal-detail-grid">'+specsHtml+'</div>'
+    + '<button class="btn-primary" onclick="contactShop(\''+f.name+'\')">预约此花束</button>'
+    + '<button class="btn-outline" onclick="closeDetail()">返回继续浏览</button>';
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('overlay').addEventListener('click', function(e){
+  if (e.target === e.currentTarget) closeDetail();
+});
+
+// ===== 联系客服 =====
+function contactShop(name) {
+  alert('感谢选择「'+name+'」！\n\n请通过以下方式联系我们：\n📱 微信：zhen960828\n📞 电话：17770590008\n\n我们将尽快为您确认订单。');
+}
+
+document.getElementById('btnWechat').addEventListener('click', function(){
+  alert('📱 添加客服微信\n\n微信号：zhen960828\n\n长按复制微信号，打开微信添加好友');
+});
+
+// ===== 分享 =====
+document.getElementById('btnShare').addEventListener('click', function(){
+  var data = { title: '遇见花坊 — 花束甄选', text: '发现一家很美的花店，52款精致花束，来看看吧～', url: window.location.href };
+  if (navigator.share) {
+    navigator.share(data).catch(function(){});
+  } else {
+    navigator.clipboard.writeText(window.location.href).then(function(){
+      alert('链接已复制，去粘贴分享给朋友吧～');
+    }).catch(function(){
+      prompt('复制此链接分享给朋友：', window.location.href);
+    });
+  }
+});
+
+// ===== 初始化 =====
+renderProducts();
+</script>
+</body>
+</html>
